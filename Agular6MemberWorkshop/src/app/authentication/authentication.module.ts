@@ -11,6 +11,7 @@ import { WidgetsComponent } from './components/widgets/widgets.component';
 import { MembersComponent } from './components/members/members.component';
 import { MemberCreateComponent } from './components/member-create/member-create.component';
 import { ChangePasswordComponent } from './components/profile/change-password/change-password.component';
+import { TaskCreateComponent } from './components/task-create/task-create.component';
 
 @NgModule({
   imports: [
@@ -18,6 +19,6 @@ import { ChangePasswordComponent } from './components/profile/change-password/ch
     AuthenticationRouting,
     SharedsModule
   ],
-  declarations: [DashboardComponent, SettingComponent, ProfileComponent, BootstrapElementsComponent, CardsComponent, WidgetsComponent, MembersComponent, MemberCreateComponent, ChangePasswordComponent]
+  declarations: [DashboardComponent, SettingComponent, ProfileComponent, BootstrapElementsComponent, CardsComponent, WidgetsComponent, MembersComponent, MemberCreateComponent, ChangePasswordComponent, TaskCreateComponent]
 })
 export class AuthenticationModule { }

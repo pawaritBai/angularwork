@@ -41,9 +41,9 @@ export class ChangePasswordComponent implements IChangePasswordComponent {
 
   private initialCreateFormData() {
     this.form = this.builder.group({
-      oldpasswd: ['', Validators.required],
-      newpasswd: ['', [Validators.required, this.validators.isPassword]],
-      cpasswd: ['', [Validators.required, this.validators.comparePassword('newpasswd')]]
+      old_pass: ['', Validators.required],
+      new_pass: ['', [Validators.required, this.validators.isPassword]],
+      cnew_pass: ['', [Validators.required, this.validators.comparePassword('new_pass')]]
     });
   }
 }

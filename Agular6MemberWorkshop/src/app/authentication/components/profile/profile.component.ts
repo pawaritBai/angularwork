@@ -42,8 +42,8 @@ export class ProfileComponent implements IProfileComponent {
    private initailCreateForData(){
       this.form = this.builder.group({
         email: [''],
-        firstName: ['', Validators.required],
-        lastName: ['', Validators.required],
+        firstname: ['', Validators.required],
+        lastname: ['', Validators.required],
         position: ['', Validators.required],
         image: [null]
       });
@@ -54,8 +54,8 @@ export class ProfileComponent implements IProfileComponent {
     this.account.getUserLogin(this.authen.getAuthenticated())
     .then(user => {
       this.form.controls['email'].setValue(user.email);
-      this.form.controls['firstName'].setValue(user.firstName);
-      this.form.controls['lastName'].setValue(user.lastName);
+      this.form.controls['firstname'].setValue(user.firstname);
+      this.form.controls['lastname'].setValue(user.lastname);
       this.form.controls['position'].setValue(user.position);
       this.form.controls['image'].setValue(user.image);
     })

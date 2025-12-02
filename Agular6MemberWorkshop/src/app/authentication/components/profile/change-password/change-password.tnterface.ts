@@ -8,6 +8,6 @@ export interface IChangePasswordComponent {
 }
 
 export interface IChangePasswprd {
-    oldpasswd: string;
-    newpasswd: string;
+    old_pass: string;
+    new_pass: string;
 }

@@ -41,8 +41,8 @@ export class RegisterComponent implements IRegisterComponent {
 
   private initailCreateFormData(){
     this.form = this.builder.group({
-      firstName: ['', [Validators.required]],
-      lastName: ['', [Validators.required]],
+      firstname: ['', [Validators.required]],
+      lastname: ['', [Validators.required]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, this.validators.isPassword]],
       cpassword: ['', [Validators.required, this.validators.comparePassword('password')]]

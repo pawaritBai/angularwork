@@ -6,5 +6,6 @@ export const AuthURL = {
     Cards: 'cards',
     Widgets: 'widgets',
     Members: 'members',
-    MemberCreate: 'member-create'
+    MemberCreate: 'member-create',
+    TaskCreate: 'task-create'
 };

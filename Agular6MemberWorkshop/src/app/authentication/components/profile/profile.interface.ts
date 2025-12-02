@@ -13,8 +13,8 @@ export interface IProfileComponent {
 
 export interface IProfile {
     email: string;
-    firstName: string;
-    lastName: string;
+    firstname: string;
+    lastname: string;
     position: string;
     image: string;
 }

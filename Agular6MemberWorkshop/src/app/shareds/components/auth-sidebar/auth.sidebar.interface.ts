@@ -1,7 +1,8 @@
-import { IAccount } from "../../services/account.service";
+import { IAccount, IRoleAccount } from "../../services/account.service";
 
 export interface IAuthSidebarComponent {
     AppUrl: any;
     AuthUrl: any;
-    Userlogin: IAccount
+    Userlogin: IAccount;
+    Role: typeof IRoleAccount;
 }

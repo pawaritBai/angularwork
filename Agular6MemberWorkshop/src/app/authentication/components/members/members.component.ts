@@ -1,9 +1,13 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MemberService } from '../../services/member.service';
 import { IMember, IMembersComponent, IMemberSearch, IMemberSearchKey } from './members.interface';
-import { IAccount, IRoleAccount } from 'src/app/shareds/services/account.service';
+import { AccountService, IAccount, IRoleAccount } from 'src/app/shareds/services/account.service';
 import { AlertService } from 'src/app/shareds/services/alert.service';
-import { PageChangedEvent } from 'ngx-bootstrap';
+import { BsLocaleService, PageChangedEvent } from 'ngx-bootstrap';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AppURL } from 'src/app/app.url';
+import { AuthURL } from '../../authentication.url';
+import { AuthenService } from 'src/app/services/authen.service';
 @Component({
   selector: 'app-members',
   templateUrl: './members.component.html',
@@ -15,24 +19,38 @@ export class MembersComponent implements IMembersComponent {
   constructor(
     private member: MemberService,
     private alert: AlertService,
-    private detect: ChangeDetectorRef
+    private detect: ChangeDetectorRef,
+    private router: Router,
+    private localeService: BsLocaleService,
+    private authen: AuthenService,
+    private account: AccountService,
+    private activatedRouter: ActivatedRoute
   ) { 
+    this.activatedRouter.params.forEach(param => {
+      this.action = param.onAssign
+    });
+    this.localeService.use('th');
     this.initialLoadMembers({
       startPage: this.startPage,
       limitPage: this.limitPage
     });
     this.searchType = this.searchTypeItems[0];
+    this.initialLoadUserlogin();
   }
 
+  action: string;
   items: IMember;
-  search: string = '';
+  searchText: string = '';
   searchType: IMemberSearchKey;
+  Userlogin: IAccount;
+  Role = IRoleAccount;
   searchTypeItems: IMemberSearchKey[] = [
     {key: 'email', value: 'ค้นหาจากอีเมล'},
-    {key: 'firstName', value: 'ค้นหาจากชื่อ'},
-    {key: 'lastName', value: 'ค้นหาจากนามสกุล'},
+    {key: 'firstname', value: 'ค้นหาจากชื่อ'},
+    {key: 'lastname', value: 'ค้นหาจากนามสกุล'},
     {key: 'position', value: 'ค้นหาจากตำแหน่ง'},
     {key: 'role', value: 'ค้าหาจากสิทธิ์ผู้ใช้'},
+    {key: 'updated', value: 'ค้าหาจากวันที่'}
   ];
 
   startPage: number = 1;
@@ -51,25 +69,36 @@ export class MembersComponent implements IMembersComponent {
   }
 
   onSearchItems(): void {
+    //console.log(this.getSearchText)
     this.startPage = 1;
     this.initialLoadMembers({
-      search: this.getSearchText,
+      searchText: this.getSearchText,
       searchType: this.searchType.key,
       startPage: this.startPage,
       limitPage: this.limitPage
     });
 
     this.detect.detectChanges();
+    //console.log(this.getSearchText);
   }
 
   onPageChanged(event: PageChangedEvent) {
     this.initialLoadMembers({
-      search: this.getSearchText,
+      searchText: this.getSearchText,
       searchType: this.searchType.key,
       startPage: event.page,
       limitPage: event.itemsPerPage
     });
   }
+
+  onUpdateMember(item: IAccount): void {
+    //this.alert.notify(item.id);
+    this.router.navigate(['', AppURL.Authen, 
+                            AuthURL.MemberCreate, 
+                            item.id 
+                          ]);
+  }
+
 
   onDeleteMember(item: IAccount): void {
     const messageAlert = 'คุณต้องการที่จะลบข้อมูลผู้ใช้นี้หรือไม่?';
@@ -79,7 +108,7 @@ export class MembersComponent implements IMembersComponent {
       this.member.deleteMember(item.id)
       .then(() => {
       this.initialLoadMembers({
-        search: this.getSearchText,
+        searchText: this.getSearchText,
         searchType: this.searchType.key,
         startPage: this.startPage,
         limitPage: this.limitPage
@@ -91,6 +120,40 @@ export class MembersComponent implements IMembersComponent {
   }
 
   private get getSearchText(){
-    return this.searchType.key == 'role' ? IRoleAccount[this.search] || '' : this.search;
+    let responseSearchText = null;
+    switch(this.searchType.key){
+      case 'role': 
+            responseSearchText = IRoleAccount[this.searchText] || '';
+            break;
+      case 'updated':
+            try {
+              const searchDate: {from: Date, to: Date} = {from: this.searchText[0], to: this.searchText[1]} as any;
+                if(searchDate.from == undefined || searchDate.to == undefined)
+                return this.alert.notify('กรุณาเลือกวันที่')
+              searchDate.from.setHours(0);
+              searchDate.from.setMinutes(0);
+              searchDate.from.setSeconds(0);
+              searchDate.to.setHours(23);
+              searchDate.to.setMinutes(59);
+              searchDate.to.setSeconds(59);
+              responseSearchText = searchDate;
+            } catch (error) {
+              return this.alert.notify('กรุณาเลือกวันที่')
+            }
+            break;
+      default:
+            responseSearchText = this.searchText
+            break;
+    }
+    return responseSearchText;
+   // return this.searchType.key == 'role' ? IRoleAccount[this.search] || '' : this.search;
+  }
+
+
+  private initialLoadUserlogin() {
+    this.Userlogin = this.account.UserLogin;
+    this.account.getUserLogin(this.authen.getAuthenticated())
+    .then(userLogin => this.Userlogin = userLogin)
+    .catch(err => this.alert.notify(err.Message))
   }
 }

@@ -3,15 +3,19 @@ import { IAccount, IRoleAccount } from "src/app/shareds/services/account.service
 
 export interface IMembersComponent {
     items: IMember;
-    search: string;
+    searchText: string;
     searchType: IMemberSearchKey;
     searchTypeItems: IMemberSearchKey[];
     onSearchItems(): void;
     startPage:number;
     limitPage: number;
+    Userlogin: IAccount;
+    Role: typeof IRoleAccount;
+    action: string;
     onPageChanged(event: PageChangedEvent);
     getRoleName(role: IRoleAccount): string;
     onDeleteMember(item: IAccount): void;
+    onUpdateMember(item: IAccount): void;
 }
 
 export interface IMemberSearchKey {
@@ -20,7 +24,7 @@ export interface IMemberSearchKey {
 }
 
 export interface IMemberSearch {
-    search?: string;
+    searchText?: string;
     searchType?: string;
     startPage: number;
     limitPage: number;

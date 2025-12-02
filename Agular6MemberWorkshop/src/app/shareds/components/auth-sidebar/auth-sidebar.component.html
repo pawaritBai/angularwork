@@ -4,17 +4,17 @@
       <div *ngIf="Userlogin" class="app-sidebar__user">
         <img *ngIf="Userlogin.image" class="app-sidebar__user-avatar" [src]="Userlogin.image" alt="User Image">
         <img *ngIf="!Userlogin?.image" class="app-sidebar__user-avatar" src="../../../../assets/images/noimage.jpg" alt="User Image">
-        <div>
-          <p class="app-sidebar__user-name">{{Userlogin.firstName}} {{Userlogin.lastName}}</p>
+        <div class="app-sidebar_ud">
+          <p class="app-sidebar__user-name">{{Userlogin.firstname}} {{Userlogin.lastname}}</p>
           <p class="app-sidebar__user-designation">{{Userlogin.position}}</p>
         </div>
       </div>
       <ul class="app-menu">
-        <li><a class="app-menu__item" [routerLink]="['/', AppUrl.Authen, AuthUrl.Dashboard]" routerLinkActive="active"><i class="app-menu__icon fa fa-dashboard"></i><span class="app-menu__label">แดชบอร์ด</span></a></li>
-        <li class="treeview" routerLinkActive="is-expanded"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-users"></i><span class="app-menu__label">ส่วนของสามาชิก</span><i class="treeview-indicator fa fa-angle-right"></i></a>
+        <li *ngIf="Userlogin.role != Role.Member"><a class="app-menu__item" [routerLink]="['/', AppUrl.Authen, AuthUrl.Dashboard]" routerLinkActive="active"><i class="app-menu__icon fa fa-dashboard"></i><span class="app-menu__label">แดชบอร์ด</span></a></li>
+        <li *ngIf="Userlogin.role != Role.Member" class="treeview" routerLinkActive="is-expanded"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-users"></i><span class="app-menu__label">ส่วนของสามาชิก</span><i class="treeview-indicator fa fa-angle-right"></i></a>
           <ul class="treeview-menu">
             <li><a class="treeview-item" [routerLink]="['/', AppUrl.Authen, AuthUrl.Members]" routerLinkActive="active"><i class="icon fa fa-circle-o"></i> รายการสมาชิก</a></li>
-            <li><a class="treeview-item" [routerLink]="['/', AppUrl.Authen, AuthUrl.MemberCreate]" routerLinkActive="active"><i class="icon fa fa-circle-o"></i> เพิ่มสมาชิกใหม่</a></li>
+            <li *ngIf="Userlogin.role == Role.Admin"><a class="treeview-item" [routerLink]="['/', AppUrl.Authen, AuthUrl.MemberCreate]" routerLinkActive="active"><i class="icon fa fa-circle-o"></i> เพิ่มสมาชิกใหม่</a></li>
           </ul>
         </li>
         <li class="treeview" routerLinkActive="is-expanded"><a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-laptop"></i><span class="app-menu__label">ส่วนของหน้า UI</span><i class="treeview-indicator fa fa-angle-right"></i></a>

@@ -29,7 +29,23 @@
                     </ul>
                   </span>
 
-                  <input type="text" [(ngModel)]="search" class="form-control" placeholder="ค้นหารายการสมาชิก ...">
+                  <ng-container [ngSwitch]="searchType?.key">
+
+                      <input *ngSwitchCase="'updated'" 
+                            type="text" 
+                            bsDaterangepicker 
+                            placement="left" 
+                            [(ngModel)]="searchText" 
+                            class="form-control" 
+                            placeholder="เลือกช่วงวันที่ ...">
+
+                      <input *ngSwitchDefault 
+                            type="text" 
+                            [(ngModel)]="searchText" 
+                            class="form-control" 
+                            [placeholder]="'ค้นหาจาก' + searchType?.value + ' ...'">
+
+                  </ng-container>
                   
                   <span class="input-group-append">
                     <button (click)="onSearchItems()" class="btn btn-primary" type="button"><i class="fa fa-search"></i></button>
@@ -37,7 +53,7 @@
                 </div>
               </div>
             </div>
-            <div class="tile-body">
+            <div class="tile-body" *ngIf="items">
               <div class="table-responsive">
                 <table class="table">
                   <thead>
@@ -53,17 +69,20 @@
                   </thead>
 
                   <tbody>
-                    <tr *ngFor="let item of items.items">
+                    <tr *ngFor="let item of items?.items">
                       <td>{{ item.email }}</td>
-                      <td>{{ item.firstName }}</td>
-                      <td>{{ item.lastName }}</td>
+                      <td>{{ item.firstname }}</td>
+                      <td>{{ item.lastname }}</td>
                       <td>{{ item.position }}</td>
                       <td>{{ getRoleName(item.role) }}</td>
                       <td>{{ item.updated | date : ' dd MM yyyy'}}</td>
                       <td class="text-right">
-                        <i class="fa fa-edit cur"></i>
-                        <span> | </span>
-                        <i (click)="onDeleteMember(item)" class="fa fa-trash cur"></i>
+                        <ng-template [ngIf]="Userlogin.role == Role.Admin">
+                           <i (click)="onUpdateMember(item)" class="fa fa-edit cur"></i>
+                          <span> | </span>
+                           <i (click)="onDeleteMember(item)" class="fa fa-trash cur"></i>
+                        </ng-template>
+                        
                       </td>
                     </tr>
                   </tbody>

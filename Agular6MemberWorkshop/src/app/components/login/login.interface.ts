@@ -4,6 +4,7 @@ export interface ILoginComponent {
     Url: any;
     form: FormGroup;
     onSubmit(): void;
+    returnURL: string;
 }
 
 export interface ILogin {

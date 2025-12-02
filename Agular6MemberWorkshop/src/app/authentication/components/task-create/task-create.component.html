@@ -1,0 +1,139 @@
+<app-auth-content>
+  <div class="app-title">
+        <div>
+          <h1>
+            <i class="fa fa-tasks"></i>
+            <span>
+               เพิ่ม task ให้พนักงาน
+            </span>
+          </h1>
+          <p>หน้าสำหรับเพิ่ม task ให้พนักงาน</p>
+        </div>
+        <ul class="app-breadcrumb breadcrumb">
+          <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
+          <li class="breadcrumb-item">
+            <a>เพิ่ม task ใหม่</a>
+          </li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="tile">
+            <div class="tile-title-w-btn">
+              <h3 class="title">
+                <h5 class="mb-0"><i class="fa fa-tasks"></i> มอบหมายงานใหม่ (Assign New Task)</h5>
+              </h3>
+            </div>
+
+            <div class="tile-body">
+              <div class="card shadow-sm border-0">
+                <div class="card-body">
+                  <form [formGroup]="form" (submit)="onSubmit()">
+
+                    <!-- ส่วนที่ 1: รายละเอียดหลักของงาน -->
+                    <h6 class="text-muted border-bottom pb-2 mb-3">
+                      <i class="fa fa-pencil-square-o"></i> รายละเอียดงาน (Task Details)
+                    </h6>
+
+                    <div class="form-group">
+                      <label>หัวข้องาน (Task Title) <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text"><i class="fa fa-header"></i></span>
+                        </div>
+                        <input formControlName="title" type="text" class="form-control" placeholder="ระบุชื่องานให้ชัดเจน">
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label>รายละเอียด/คำสั่ง (Description)</label>
+                      <textarea formControlName="description" class="form-control" rows="4" placeholder="อธิบายรายละเอียดงานที่ต้องทำ..."></textarea>
+                    </div>
+
+                    <!-- ส่วนที่ 2: การมอบหมายและกำหนดเวลา -->
+                    <h6 class="text-muted border-bottom pb-2 mb-3 mt-4">
+                      <i class="fa fa-clock-o"></i> การกำหนดเวลาและความสำคัญ (Schedule & Priority)
+                    </h6>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>ผู้รับผิดชอบ (Assign To) <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text"><i class="fa fa-user"></i></span>
+                            </div>
+                            
+                            <input type="text" class="form-control" placeholder="-- ยังไม่ได้เลือกพนักงาน --" readonly style="background-color: white; cursor: pointer;" (click)="goToSelectPage()">
+                            
+                            <div class="input-group-append">
+                              <button type="button" class="btn btn-outline-info btn-background" (click)="onAssign()">
+                                <i class="fa fa-search-plus"></i> เลือกพนักงาน
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>ระดับความสำคัญ (Priority)</label>
+                          <div class="input-group">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text"><i class="fa fa-flag"></i></span>
+                            </div>
+                            <select formControlName="priority" class="form-control">
+                              <option value="1">🟢 ปกติ (Normal)</option>
+                              <option value="2">🟡 ด่วน (Urgent)</option>
+                              <option value="3">🔴 ด่วนที่สุด (Critical)</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>วันเริ่มต้น (Start Date)</label>
+                          <div class="input-group">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                            </div>
+                            <!-- ใช้ bsDatepicker ของ ngx-bootstrap หรือ input type="date" -->
+                            <input formControlName="start_date" type="text" class="form-control" bsDatepicker>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>กำหนดส่ง (Due Date) <span class="text-danger">*</span></label>
+                          <div class="input-group">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text"><i class="fa fa-calendar-check-o"></i></span>
+                            </div>
+                            <input formControlName="due_date" type="text" class="form-control" bsDatepicker>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr class="mt-4">
+
+                    <div class="text-right">
+                      <button type="button" class="btn btn-secondary mr-2">
+                          <i class="fa fa-times"></i> ยกเลิก
+                      </button>
+                      <button type="submit" class="btn btn-info px-4 btn-background">
+                          <i class="fa fa-paper-plane"></i> มอบหมายงาน
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-auth-content>
